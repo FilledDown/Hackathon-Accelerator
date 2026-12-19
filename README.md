@@ -15,8 +15,7 @@ It's one orchestrator skill plus 43 agents that share project files and argue wi
 
 Restart Claude Code afterwards. You need Python 3.9+ for the helper scripts (standard library only, nothing to pip install).
 
-## Using it
-
+### using it
 Make a folder for the project, open Claude Code in it, and start it with the event page:
 
 ```
@@ -41,8 +40,7 @@ The full command is `/hackathon-accelerator:hackathon-accelerator`. Say "install
 
 To work on the plugin itself, clone it and run `claude --plugin-dir /path/to/hackathon-accelerator` from a test project.
 
-## What it does along the way
-
+### what it does along the way
 It goes through eight phases, but you can jump in anywhere. If you already have an idea and half an app, say so.
 
 1. Recon: rules, rubric, deadline, prizes and past winners go into `HACKATHON_BRIEF.md` with sources. Anything it couldn't confirm is marked `[UNVERIFIED]`.
@@ -60,8 +58,7 @@ The coding assistant will push back when you ask for something that'll hurt you 
 
 Before you submit, `validate_submission.py` checks your Devpost against `PROGRESS.md`. A planned feature written up as if it works, a leaked API key, a leftover TODO or a `<link>` placeholder all fail the check.
 
-## The demo video and deck
-
+### the demo video and deck
 The `demo-video-producer` agent writes the script and a shot list, then:
 
 ```
@@ -76,12 +73,10 @@ Tell it your slot ("3 minutes with a live demo") and `time_plan.py` budgets ever
 
 To build decks in Canva, add Canva's server with `claude mcp add --transport http Canva https://mcp.canva.com/mcp` and sign in through `/mcp`.
 
-## Game jams
-
+### game jams
 Say it's a game jam, or name Ludum Dare, GMTK, Roblox, Godot, Unity or Unreal, and a game designer agent takes over: theme ideas scored for fun and scope, the core loop, the first 60 seconds of play, and a game feel checklist. It checks that your engine is hooked up to Claude Code first and tells you how if it isn't. The steps for each engine are in [`references/game-jam.md`](skills/hackathon-accelerator/references/game-jam.md).
 
-## Project files
-
+### project files
 Everything the agents know lives in your project folder, so a new session picks up where the last one stopped:
 
 ```
@@ -99,12 +94,10 @@ submission/              Devpost, pitch, demo script, slides, checklist
 
 All 43 agents are in [`agents/`](agents/) and the helper scripts are in `skills/hackathon-accelerator/scripts/`. Claude runs the scripts for you, but they work fine by hand.
 
-## Limits
-
+### limits
 Subagents can't start other subagents, so only your main session hands out work. Requirement extraction is pattern matching, so check it against the official rules (the rules-auditor agent does). Pages that need JavaScript to render need Firecrawl, a browser tool or a saved copy. The claim check matches feature names, so a reworded description of a planned feature can slip past it. And it won't win for you. Check your event's rules on AI tools too; some want it disclosed.
 
-## Updating
-
+### updating
 ```
 /plugin marketplace update hackathon-accelerator
 /plugin update hackathon-accelerator@hackathon-accelerator
@@ -112,8 +105,7 @@ Subagents can't start other subagents, so only your main session hands out work.
 
 If a new command doesn't show up, uninstall, remove the marketplace and add it again. Changes are in [CHANGELOG.md](CHANGELOG.md).
 
-## Tests
-
+### tests
 ```
 python skills/hackathon-accelerator/scripts/tests/validate_system.py
 python -m unittest discover -s skills/hackathon-accelerator/scripts/tests
